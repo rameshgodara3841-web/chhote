@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CHHOTU × CHHOTE ❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#120b24,#24113d,#090611);
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.app{
+  width:100%;
+  max-width:480px;
+  min-height:100vh;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.logo{
+  padding:8px 15px;
+  border:1px solid #ffffff33;
+  border-radius:30px;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.count{
+  opacity:.7;
+}
+
+.page{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:15px;
+}
+
+.photo-box{
+  width:100%;
+  height:55vh;
+  border-radius:28px;
+  overflow:hidden;
+  border:2px solid #ffffff33;
+  box-shadow:0 20px 60px #0008;
+}
+
+.photo-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.text-box{
+  padding:16px;
+  border:1px solid #ffffff30;
+  border-radius:22px;
+  background:#ffffff0c;
+  text-align:center;
+}
+
+.text-box h2{
+  font-size:19px;
+  line-height:1.45;
+  margin-bottom:15px;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.option{
+  min-height:58px;
+  border:1px solid #ffffff30;
+  border-radius:17px;
+  background:#ffffff12;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  padding:10px;
+  cursor:pointer;
+}
+
+.option:active{
+  transform:scale(.96);
+}
+
+.final{
+  text-align:center;
+}
+
+.final h2{
+  color:#ff4050;
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.name{
+  margin-bottom:12px;
+  font-size:15px;
+}
+
+.final-photo{
+  width:100%;
+  height:55vh;
+  object-fit:cover;
+  border-radius:25px;
+  border:2px solid #ffffff33;
+}
+
+.ok{
+  margin-top:12px;
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:18px;
+  background:#ff477e;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+
+.thanks{
+  text-align:center;
+}
+
+.thanks h1{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.thanks p{
+  opacity:.8;
+}
+
+/* photo rain */
+.photo-rain{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+sparkle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: sparkle 2s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+.photo-rain {
+    position: fixed;
+    top: -130px;
+    width: 75px;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid white;
+    box-shadow: 0 5px 25px rgba(255,255,255,.45);
+    z-index: 9999;
+    pointer-events: none;
+    animation: photoFall linear forwards;
+}
+
+@keyframes photoFall {
+    from {
+        transform: translateY(-150px) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+ 
+@keyframes fall{
+  from{
+    transform:translateY(-150px) rotate(0deg);
+    opacity:0;
+  }
+  15%{
+    opacity:1;
+  }
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="top">
+    <div class="logo">CHHOTU × CHHOTE ❤️</div>
+    <div class="count" id="count">1 / 9</div>
+  </div>
+
+  <div id="app"></div>
+
+</div>
+
+<script>
+
+   
+
+const photos = [
+  "photo1.jpeg",
+  "photo2.jpeg",
+  "photo3.jpeg",
+  "photo4.jpeg",
+  "photo5.jpeg",
+  "photo6.jpeg",
+  "photo7.jpeg",
+  "ramesh.jpeg"
+];
+
+const shayari = [
+  "इतना attitude किस बात का है मैडम? 😎<br>भाई सामने हो तो ये चश्मा भी कम पड़ जाता है 😂",
+
+  "सीढ़ियों पर बैठकर madam full VIP mode में हैं 😎<br>भाई ने बुलाया तो बोलीं—पहले appointment लो 😂",
+
+  "एक ही इंसान के दो रूप देखो 😂<br>बाईं तरफ शांति… दाईं तरफ पूरा कांड!",
+
+  "साड़ी में तो बड़ी संस्कारी लग रही हो 😇<br>भाई को पता है असली comedy कहाँ रहती है 😂",
+
+  "इतनी सीरियस क्यों बैठी हो? 😭<br>भाई ने बस चाय माँगी है, प्रॉपर्टी नहीं!",
+
+  "क्लास में पढ़ाई कम, pose ज़्यादा 📚😂<br>फिर बोलना—भाई मेरा रिज़ल्ट बचा लेना!",
+
+  "क्लास में मैडम नहीं, pose की principal हो 😂<br>पढ़ाई बाद में होगी… पहले भाई को एक फोटो भेजो 😎"
+];
+
+const options = [
+  ["😂 अच्छा जी, इतना attitude!", "🤣 भाई को ही भूल गए?"],
+  ["😎 चश्मा बड़ा भारी है", "😂 अब pose बंद करो!"],
+  ["🤣 ये फोटो तो कांड है", "😜 अगली फोटो जल्दी!"],
+  ["😂 संस्कारी mode ON", "🤣 भाई को सब पता है!"],
+  ["☕ चाय पहले, attitude बाद में", "😂 इतना रौब किसलिए?"],
+  ["📚 पढ़ाई का बहाना बंद", "🤣 Pose master कौन?"],
+  ["❤️ बहना तो तू प्यारी है", "😂 लेकिन नखरे कम कर!"]
+];
+
+let page = 0;
+
+const app = document.getElementById("app");
+const count = document.getElementById("count");
+
+function render(){
+
+    count.textContent = '${page + 1} / 9';
+
+    // PAGE 1-7
+    if(page < 7){
+
+        app.innerHTML = `
+            <div class="page">
+
+                <div class="photo-box">
+                    <img src="${photos[page]}" alt="Photo">
+                </div>
+
+                <div class="text-box">
+
+                    <h2>${shayari[page]}</h2>
+
+                    <div class="options">
+
+                        <button class="option" onclick="nextPage()">
+                            ${options[page][0]}
+                        </button>
+
+                        <button class="option" onclick="nextPage()">
+                            ${options[page][1]}
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+    }
+
+    // PAGE 8 - RAMESH PHOTO
+    else if(page === 7){
+
+        app.innerHTML = `
+            <div class="page final">
+
+                <h2 style="
+                    color:red;
+                    font-size:18px;
+                    margin-bottom:8px;
+                ">
+                    ☕ चाय पिला ला yrrr छोटे 😂
+                </h2>
+
+                <div class="name">
+                    ~ तुम्हारा भाई: <b>Ramesh Godara</b> ❤️
+                </div>
+
+                <img
+                    class="final-photo"
+                    src="${photos[7]}"
+                    alt="Ramesh Godara"
+                >
+
+                <button
+                    class="ok"
+                    onclick="nextPage()"
+                >
+                    ❤️ ओके चलते हैं
+                </button>
+
+            </div>
+        `;
+
+    }
+
+    // PAGE 9 - THANKS
+    else if(page === 8){
+
+        app.innerHTML = `
+            <div class="page thanks">
+
+                <div style="
+                    text-align:center;
+                    width:100%;
+                ">
+
+                    <div style="
+                        color:red;
+                        font-size:42px;
+                        font-weight:900;
+                        text-shadow:0 0 20px #ff3040;
+                        margin-bottom:15px;
+                    ">
+                        Thanks chhote 😍😚
+                    </div>
+
+                    <div style="
+                        font-size:15px;
+                        color:white;
+                        opacity:.8;
+                    ">
+                        ❤️ अब चाय याद से पिला देना 😂☕
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+    }
+}
+
+   
+       
+
+function nextPage(){
+
+  page++;
+
+  render();
+}
+
+function startPhotoRain(){
+
+    for(let i = 0; i < 30; i++){
+
+        const img = document.createElement("img");
+
+        img.src = photos[Math.floor(Math.random() * photos.length)];
+
+        img.className = "photo-rain";
+
+        img.style.left = Math.random() * 100 + "vw";
+
+        img.style.animationDuration =
+            (1.5 + Math.random() * 2) + "s";
+
+        img.style.animationDelay =
+            Math.random() * 0.7 + "s";
+
+        document.body.appendChild(img);
+
+        setTimeout(() => {
+            img.remove();
+        }, 4500);
+    }
+
+    setTimeout(() => {
+
+        page = 8;
+
+        render();
+
+    }, 4000);
+}
+
+render();
+
+</script>
+
+</body>
+</html>
